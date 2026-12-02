@@ -8,7 +8,6 @@ import {
   ShieldCheck,
   FlaskConical,
   LayoutGrid,
-  Video,
   Calendar,
   Tag,
   Target,
@@ -26,11 +25,10 @@ import './ProjectDetailModal.css';
 export function ProjectDetailModal({ project: initialProject, onClose }) {
   const { content } = usePortfolioContent();
   const project = (content.projects || []).find((p) => p.id === initialProject?.id) || initialProject;
-  
-  const hasSimulator = ['smart-canteen-ai', 'devi-devan-industries', 'aluminium-fabrication'].includes(project?.id);
-  const hasVideo = Boolean(project?.videoUrl);
 
-  const [activeTab, setActiveTab] = useState('case-study'); // 'case-study' | 'simulator' | 'video'
+  const hasSimulator = ['smart-canteen-ai', 'devi-devan-industries', 'aluminium-fabrication'].includes(project?.id);
+
+  const [activeTab, setActiveTab] = useState('case-study'); // 'case-study' | 'simulator'
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -88,15 +86,6 @@ export function ProjectDetailModal({ project: initialProject, onClose }) {
               >
                 <FlaskConical size={13} />
                 <span>Live Simulator</span>
-              </button>
-            )}
-            {hasVideo && (
-              <button
-                className={`tab-btn ${activeTab === 'video' ? 'tab-btn--active' : ''}`}
-                onClick={() => setActiveTab('video')}
-              >
-                <Video size={13} />
-                <span>Video Demo</span>
               </button>
             )}
           </div>
@@ -281,25 +270,6 @@ export function ProjectDetailModal({ project: initialProject, onClose }) {
               {project.id === 'smart-canteen-ai' && <SmartCanteenSimulator />}
               {project.id === 'devi-devan-industries' && <IndustrialEstimator />}
               {project.id === 'aluminium-fabrication' && <AluminiumCustomizer />}
-            </div>
-          )}
-
-          {/* TAB 3: Video Demo */}
-          {activeTab === 'video' && hasVideo && (
-            <div className="video-tab-pane">
-              <div className="video-wrapper">
-                <iframe
-                  src={project.videoUrl}
-                  title={project.videoTitle || project.name}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="video-iframe"
-                />
-              </div>
-              <div className="video-meta">
-                <h4>{project.videoTitle}</h4>
-                <p>{project.videoDescription}</p>
-              </div>
             </div>
           )}
         </div>

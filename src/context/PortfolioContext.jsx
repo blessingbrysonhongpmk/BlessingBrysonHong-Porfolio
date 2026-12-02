@@ -35,6 +35,13 @@ function stripMinor(data) {
   if (Array.isArray(result.education)) {
     result.education = result.education.map(({ minor: _, ...rest }) => rest);
   }
+  if (Array.isArray(result.projects)) {
+    result.projects = result.projects.map((p) =>
+      p?.videoUrl && p.videoUrl.includes('dQw4w9WgXcQ')
+        ? { ...p, videoUrl: '', videoTitle: '', videoDescription: '' }
+        : p
+    );
+  }
   return result;
 }
 

@@ -179,6 +179,7 @@ it('Contains zero mock/dummy/placeholder text across entire dataset', () => {
   expect(dataString.includes('example.com')).toBe(false);
   expect(dataString.includes('lorem ipsum')).toBe(false);
   expect(dataString.includes('John Doe')).toBe(false);
+  expect(dataString.includes('dQw4w9WgXcQ')).toBe(false);
 });
 
 it('Contains verified skill categories', () => {

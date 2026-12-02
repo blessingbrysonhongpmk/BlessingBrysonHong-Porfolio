@@ -485,41 +485,6 @@ export function ProjectEditorModal({ project, onSave, onClose }) {
                 </div>
 
                 <div className="admin-form-group">
-                  <label className="admin-form-label">Video Demo URL (Embed / YouTube)</label>
-                  <input
-                    type="url"
-                    value={formData.videoUrl}
-                    onChange={(e) => handleFieldChange('videoUrl', e.target.value)}
-                    className="admin-input"
-                    placeholder="https://www.youtube.com/embed/..."
-                  />
-                </div>
-
-                <div className="admin-grid-2">
-                  <div className="admin-form-group">
-                    <label className="admin-form-label">Video Title</label>
-                    <input
-                      type="text"
-                      value={formData.videoTitle}
-                      onChange={(e) => handleFieldChange('videoTitle', e.target.value)}
-                      className="admin-input"
-                      placeholder="Demo Title"
-                    />
-                  </div>
-
-                  <div className="admin-form-group">
-                    <label className="admin-form-label">Video Description</label>
-                    <input
-                      type="text"
-                      value={formData.videoDescription}
-                      onChange={(e) => handleFieldChange('videoDescription', e.target.value)}
-                      className="admin-input"
-                      placeholder="Walkthrough description"
-                    />
-                  </div>
-                </div>
-
-                <div className="admin-form-group">
                   <label className="admin-form-label">Project Image / Thumbnail URL</label>
                   <input
                     type="text"
